@@ -17,6 +17,22 @@ const year = new Date().getFullYear();
       <div>
         <p class="site-footer__brand">Villa Solmira</p>
         <p class="site-footer__tagline">{t.footer.tagline}</p>
+      </div>
+
+      <nav class="site-footer__nav">
+        <a href={ROUTES.home[lang]}>{t.nav.home}</a>
+        <a href={ROUTES.house[lang]}>{t.nav.house}</a>
+        <a href={ROUTES.area[lang]}>{t.nav.area}</a>
+        <a href={ROUTES.story[lang]}>{t.nav.story}</a>
+        <a href={ROUTES.availability[lang]}>{t.nav.availability}</a>
+        <a href={ROUTES.faq[lang]}>{t.nav.faq}</a>
+        <a href={ROUTES.contact[lang]}>{t.nav.contact}</a>
+      </nav>
+
+      <div class="site-footer__contact">
+        <p class="site-footer__heading">{t.nav.contact}</p>
+        <a href="mailto:info@villa-solmira.eu">info@villa-solmira.eu</a>
+        <p>{t.footer.location}</p>
         <a
           class="site-footer__social"
           href="https://www.facebook.com/profile.php?id=61595955037752"
@@ -29,16 +45,6 @@ const year = new Date().getFullYear();
           </svg>
         </a>
       </div>
-
-      <nav class="site-footer__nav">
-        <a href={ROUTES.home[lang]}>{t.nav.home}</a>
-        <a href={ROUTES.house[lang]}>{t.nav.house}</a>
-        <a href={ROUTES.area[lang]}>{t.nav.area}</a>
-        <a href={ROUTES.story[lang]}>{t.nav.story}</a>
-        <a href={ROUTES.availability[lang]}>{t.nav.availability}</a>
-        <a href={ROUTES.faq[lang]}>{t.nav.faq}</a>
-        <a href={ROUTES.contact[lang]}>{t.nav.contact}</a>
-      </nav>
     </div>
 
     <div class="site-footer__bottom">
@@ -79,9 +85,37 @@ const year = new Date().getFullYear();
     margin: 0;
   }
 
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .site-footer__contact p {
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .site-footer__contact .site-footer__heading {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    opacity: 1;
+  }
+
+  .site-footer__contact a {
+    color: var(--color-cream);
+    opacity: 0.85;
+  }
+
+  .site-footer__contact a:hover {
+    opacity: 1;
+  }
+
   .site-footer__social {
     display: inline-flex;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     color: var(--color-cream);
     opacity: 0.85;
   }

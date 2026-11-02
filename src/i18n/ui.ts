@@ -12,7 +12,7 @@ export const UI: Record<
       faq: string;
       contact: string;
     };
-    footer: { tagline: string; rights: string; terms: string; privacy: string };
+    footer: { tagline: string; rights: string; terms: string; privacy: string; location: string };
     common: { checkAvailability: string };
     cookies: {
       message: string;
@@ -48,6 +48,7 @@ export const UI: Record<
       rights: 'Alle rechten voorbehouden.',
       terms: 'Algemene voorwaarden',
       privacy: 'Privacyverklaring',
+      location: 'Hondón de las Nieves, Alicante, Spanje',
     },
     common: { checkAvailability: 'Bekijk beschikbaarheid' },
     cookies: {
@@ -84,6 +85,7 @@ export const UI: Record<
       rights: 'Todos los derechos reservados.',
       terms: 'Condiciones generales',
       privacy: 'Política de privacidad',
+      location: 'Hondón de las Nieves, Alicante, España',
     },
     common: { checkAvailability: 'Consultar disponibilidad' },
     cookies: {
@@ -120,6 +122,7 @@ export const UI: Record<
       rights: 'All rights reserved.',
       terms: 'Terms & Conditions',
       privacy: 'Privacy Policy',
+      location: 'Hondón de las Nieves, Alicante, Spain',
     },
     common: { checkAvailability: 'Check availability' },
     cookies: {
@@ -156,6 +159,7 @@ export const UI: Record<
       rights: 'Tous droits réservés.',
       terms: 'Conditions générales',
       privacy: 'Politique de confidentialité',
+      location: 'Hondón de las Nieves, Alicante, Espagne',
     },
     common: { checkAvailability: 'Voir les disponibilités' },
     cookies: {

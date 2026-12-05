@@ -29,3 +29,6 @@ inspiratie/
 
 # Local Netlify folder
 .netlify
+
+# SEO-exports (Search Console / Analytics), privé
+SEO/

@@ -5,6 +5,8 @@ import WeatherBadge from './WeatherBadge.astro';
 
 interface Props {
   title: string;
+  /** Optional small descriptive line rendered inside the H1 (for SEO), under the title. */
+  tagline?: string;
   subtitle: string;
   ctaLabel: string;
   ctaHref: string;
@@ -13,7 +15,7 @@ interface Props {
   showWeather?: boolean;
 }
 
-const { title, subtitle, ctaLabel, ctaHref, imageLabel, image, showWeather } = Astro.props;
+const { title, tagline, subtitle, ctaLabel, ctaHref, imageLabel, image, showWeather } = Astro.props;
 ---
 
 <section class="hero">
@@ -34,7 +36,7 @@ const { title, subtitle, ctaLabel, ctaHref, imageLabel, image, showWeather } = A
   <div class="hero__overlay"></div>
   {showWeather && <WeatherBadge lat={38.312833} lon={-0.899722} />}
   <div class="wrap hero__content">
-    <h1>{title}</h1>
+    <h1>{title}{tagline && <span class="hero__tagline">{tagline}</span>}</h1>
     <p class="hero__subtitle">{subtitle}</p>
     <a href={ctaHref} class="btn btn--clay">{ctaLabel}</a>
   </div>
@@ -82,6 +84,17 @@ const { title, subtitle, ctaLabel, ctaHref, imageLabel, image, showWeather } = A
 
   .hero__content h1 {
     color: #fff;
+  }
+
+  .hero__tagline {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+    opacity: 0.9;
   }
 
   .hero__subtitle {

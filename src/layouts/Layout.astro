@@ -7,6 +7,9 @@ import Analytics from '../components/Analytics.astro';
 import { ROUTES, LANGS, type Lang, type PageGroup } from '../i18n/routes';
 import { photo } from '../lib/images';
 import '../styles/global.css';
+// Preload the two above-the-fold fonts (heading + body) to limit layout shift on font swap.
+import playfairLatin500 from '@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2?url';
+import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -109,6 +112,8 @@ const structuredData = {
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <link rel="preload" href={playfairLatin500} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>

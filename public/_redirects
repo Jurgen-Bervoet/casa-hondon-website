@@ -1,2 +1,6 @@
 # Old Netlify subdomain → custom domain (avoid duplicate content)
 https://casa-hondon.netlify.app/* https://villa-solmira.eu/:splat 301!
+
+# Dutch is the default language without prefix; send guessed /nl/ URLs to the real pages
+/nl /  301
+/nl/* /:splat 301

@@ -22,7 +22,16 @@ const { title, tagline, subtitle, ctaLabel, ctaHref, imageLabel, image, showWeat
   <div class="hero__bg">
     {
       image ? (
-        <Image src={image} alt={imageLabel} class="hero__img" width={1600} />
+        <Image
+          src={image}
+          alt={imageLabel}
+          class="hero__img"
+          width={1600}
+          widths={[640, 960, 1280, 1600]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
       ) : (
         <PlaceholderImage
           label={imageLabel}

@@ -146,32 +146,6 @@ const structuredData = {
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 
-    {
-      lang === 'nl' && (
-        <script is:inline define:vars={{ altUrls, otherLangs }}>
-          (function () {
-            try {
-              if (document.cookie.indexOf('lang-chosen=1') !== -1) return;
-              // Never redirect crawlers: they must be able to index the Dutch pages.
-              if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)) return;
-              var prefs = navigator.languages || [navigator.language || ''];
-              var match = null;
-              for (var i = 0; i < prefs.length; i++) {
-                var code = (prefs[i] || '').slice(0, 2).toLowerCase();
-                if (otherLangs.indexOf(code) !== -1) {
-                  match = code;
-                  break;
-                }
-              }
-              document.cookie = 'lang-chosen=1;path=/;max-age=31536000';
-              if (match && altUrls[match]) {
-                window.location.replace(altUrls[match]);
-              }
-            } catch (e) {}
-          })();
-        </script>
-      )
-    }
   </head>
   <body>
     <Header lang={lang} active={active} />
@@ -181,5 +155,64 @@ const structuredData = {
     <Footer lang={lang} />
     <CookieConsent lang={lang} />
     <Analytics />
+    {
+      lang === 'nl' && (
+        <script is:inline define:vars={{ altUrls, otherLangs }}>
+          // Suggest (never force) the visitor's browser language on Dutch pages.
+          // Fixed-position bar added after load, so it causes no layout shift.
+          (function () {
+            try {
+              if (document.cookie.indexOf('lang-chosen=1') !== -1) return;
+              var prefs = navigator.languages || [navigator.language || ''];
+              var codes = [];
+              for (var j = 0; j < prefs.length; j++) codes.push((prefs[j] || '').slice(0, 2).toLowerCase());
+              // Anyone who reads Dutch at all stays on the Dutch page without a prompt.
+              if (codes.indexOf('nl') !== -1) return;
+              var match = null;
+              for (var i = 0; i < codes.length; i++) {
+                var code = codes[i];
+                if (otherLangs.indexOf(code) !== -1) {
+                  match = code;
+                  break;
+                }
+              }
+              if (!match || !altUrls[match]) return;
+              var TEXT = {
+                en: ['This page is also available in English.', 'Switch to English', 'Close'],
+                es: ['Esta página también está disponible en español.', 'Ver en español', 'Cerrar'],
+                fr: ['Cette page existe aussi en français.', 'Voir en français', 'Fermer'],
+              };
+              var t = TEXT[match];
+              var remember = function () {
+                document.cookie = 'lang-chosen=1;path=/;max-age=31536000';
+              };
+              var bar = document.createElement('div');
+              bar.className = 'lang-suggest';
+              bar.setAttribute('role', 'region');
+              bar.setAttribute('lang', match);
+              bar.setAttribute('aria-label', t[0]);
+              var p = document.createElement('span');
+              p.textContent = t[0] + ' ';
+              var a = document.createElement('a');
+              a.href = altUrls[match];
+              a.textContent = t[1];
+              a.addEventListener('click', remember);
+              var close = document.createElement('button');
+              close.type = 'button';
+              close.setAttribute('aria-label', t[2]);
+              close.textContent = '×';
+              close.addEventListener('click', function () {
+                remember();
+                bar.remove();
+              });
+              bar.appendChild(p);
+              bar.appendChild(a);
+              bar.appendChild(close);
+              document.body.appendChild(bar);
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
   </body>
 </html>

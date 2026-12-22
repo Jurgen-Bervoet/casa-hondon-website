@@ -19,13 +19,13 @@ const { labels } = Astro.props;
   name="contact"
   method="POST"
   data-netlify="true"
-  netlify-honeypot="bot-field"
+  netlify-honeypot="website"
   class="contact-form"
   data-form
 >
   <input type="hidden" name="form-name" value="contact" />
-  <p class="hp-field">
-    <label>Don't fill this out: <input name="bot-field" /></label>
+  <p class="hp-field" aria-hidden="true">
+    <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
   </p>
 
   <div class="field">
